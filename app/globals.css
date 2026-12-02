@@ -330,6 +330,8 @@ a:hover {
 .lg-screen-mobile { border-radius: 28px; border: 6px solid #1b1f1d; }
 
 .lg-accordion { padding-top: 160px; padding-bottom: 80px; }
+.lg-lead { padding-inline: var(--page-padding); }
+@media (max-width: 1023px) { .lg-lead { padding-inline: 16px; } }
 .lg-row { border-top: 1px solid #333333; margin-inline: var(--page-padding); }
 .lg-row:last-child { border-bottom: 1px solid #333333; }
 .lg-row-header {
