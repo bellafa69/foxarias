@@ -176,11 +176,13 @@ export const PROBLEM_ROWS: ProblemRow[] = [
       { heading: 'Why', text: 'Coordinators can switch between tracking progress and checking details without maintaining a separate spreadsheet or sacrificing the information they rely on.' },
     ],
     images: [],
-    clips: [
-      { src: `${base}/p4-1-board.mp4`, poster: `${base}/p4-1-board-poster.webp`, width: 2000, height: 1250, caption: 'Work orders by stage on a board.' },
-      { src: `${base}/p4-2-move.mp4`, poster: `${base}/p4-2-move-poster.webp`, width: 2000, height: 1250, caption: 'Drag a work order to its next stage.' },
-      { src: `${base}/p4-3-edit.mp4`, poster: `${base}/p4-3-edit-poster.webp`, width: 2000, height: 1250, caption: 'Reassign the technician without leaving the board.' },
-      { src: `${base}/p4-4-table.mp4`, poster: `${base}/p4-4-table-poster.webp`, width: 2000, height: 1250, caption: 'The same work orders as a table.' },
-    ],
+    // Dec 2026: one static screen in a browser frame replaces the scroll-
+    // stepped clips (p4-*.mp4 files are still in public/).
+    browser: {
+      src: `${base}/p4-work-orders.webp`, width: 3200, height: 2195,
+      alt: 'Work-order tracker board with eight work orders across Draft, Needs review, Ready, In progress, Waiting on parts, Down and Closed, two flagged as priority and two asking the technician to confirm a detail',
+      address: 'North Yard · Work orders',
+      caption: 'A board that shows where every work order stands, and what each one still needs.',
+    },
   },
 ]
