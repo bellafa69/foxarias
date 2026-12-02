@@ -21,7 +21,7 @@ function Row({ row }: { row: ProblemRow }) {
   const [active, setActive] = useState(false)
   const [step, setStep] = useState(0)
   const clipRow = !!row.clips
-  const phoneRow = !!row.phones
+  const phoneRow = !!row.phones || !!row.browser
 
   useEffect(() => {
     let raf = 0
@@ -122,7 +122,32 @@ function Row({ row }: { row: ProblemRow }) {
               </div>
             </figure>
           )}
-          {!row.phones && row.clips?.map((c, i) => (
+          {row.browser && (
+            <figure className="lg-browser-figure" style={{ margin: 0 }}>
+              <div className="lg-phones-stage lg-browser-stage">
+                <div className="lg-browser">
+                  <div className="lg-browser-bar" aria-hidden>
+                    <span className="lg-browser-dots"><i /><i /><i /></span>
+                    <span className="lg-browser-address">{row.browser.address}</span>
+                    <span />
+                  </div>
+                  <Image
+                    src={row.browser.src}
+                    alt={row.browser.alt}
+                    width={row.browser.width}
+                    height={row.browser.height}
+                    unoptimized
+                    loading="lazy"
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                  />
+                </div>
+              </div>
+              <figcaption className="lg-caption">
+                <span style={{ ...small, flex: 1, color: 'rgba(255, 255, 255, 0.65)' }}>{row.browser.caption}</span>
+              </figcaption>
+            </figure>
+          )}
+          {!row.phones && !row.browser && row.clips?.map((c, i) => (
             <figure
               key={c.src}
               ref={el => { figRefs.current[i] = el }}

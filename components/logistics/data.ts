@@ -71,6 +71,19 @@ export interface ProblemRow {
   // Optional: phone screens shown side by side in device frames, all at once
   // (no scroll-driven stepping). Takes priority over clips and stills.
   phones?: RowPhone[]
+  // Optional: one desktop screen shown whole in a browser frame.
+  browser?: RowBrowser
+}
+
+export interface RowBrowser {
+  src: string
+  width: number
+  height: number
+  alt: string
+  // Text in the address bar.
+  address: string
+  // PLACEHOLDER: Isabella rewrites this caption.
+  caption: string
 }
 
 export interface RowPhone {
@@ -123,12 +136,14 @@ export const PROBLEM_ROWS: ProblemRow[] = [
       { heading: 'Why', text: 'Managers can act on immediate blockers and carry unfinished work into the next shift without rebuilding the picture each time.' },
     ],
     images: [],
-    clips: [
-      { src: `${base}/p2-1-state.mp4`, poster: `${base}/p2-1-state-poster.webp`, width: 2000, height: 1250, caption: 'Fleet status and the morning brief at a glance.' },
-      { src: `${base}/p2-2-resolve.mp4`, poster: `${base}/p2-2-resolve-poster.webp`, width: 2000, height: 1250, caption: 'Resolve a blocker and the counts update.' },
-      { src: `${base}/p2-3-generate.mp4`, poster: `${base}/p2-3-generate-poster.webp`, width: 2000, height: 1250, caption: 'Generate a leadership overview.' },
-      { src: `${base}/p2-4-handoff.mp4`, poster: `${base}/p2-4-handoff-poster.webp`, width: 2000, height: 1250, caption: 'End-of-day handoff for tomorrow.' },
-    ],
+    // Dec 2026: one static screen in a browser frame replaces the four
+    // scroll-stepped clips (p2-1…p2-4 .mp4 files are still in public/).
+    browser: {
+      src: `${base}/p2-overview.webp`, width: 2560, height: 3408,
+      alt: 'North Yard operations control for Wednesday, December 2: fleet status counts, an AI morning brief with three priorities, a six-item work queue, today’s jobs timeline and an end-of-day wrap',
+      address: 'North Yard · Operations control',
+      caption: 'One view of the yard: fleet status, the morning brief, the work queue and the end-of-day handoff.',
+    },
   },
   {
     id: 'dispatch',
