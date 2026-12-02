@@ -21,6 +21,7 @@ function Row({ row }: { row: ProblemRow }) {
   const [active, setActive] = useState(false)
   const [step, setStep] = useState(0)
   const clipRow = !!row.clips
+  const phoneRow = !!row.phones
 
   useEffect(() => {
     let raf = 0
@@ -66,7 +67,7 @@ function Row({ row }: { row: ProblemRow }) {
           </h2>
           <span className="lg-col-tag" style={{ ...small, textTransform: 'uppercase', color: 'var(--site-fg-muted)' }}>{row.tag}</span>
           <span className="lg-col-step" style={{ ...small, color: active ? 'var(--site-fg)' : 'var(--site-fg-muted)' }}>
-            {step + 1} / {clipRow ? row.clips!.length : row.images.length}
+            {phoneRow ? null : <>{step + 1} / {clipRow ? row.clips!.length : row.images.length}</>}
           </span>
         </div>
       </div>
@@ -89,7 +90,39 @@ function Row({ row }: { row: ProblemRow }) {
         </div>
 
         <div className="lg-figures">
-          {row.clips?.map((c, i) => (
+          {row.phones && (
+            <figure className="lg-phones-figure" style={{ margin: 0 }}>
+              <div className="lg-phones-stage">
+                {row.phones.map((ph, i) => (
+                  <div key={ph.src} className="lg-phone-col">
+                    <div className="lg-phone">
+                      <div className="lg-phone-screen">
+                        <div className="lg-phone-status" aria-hidden>
+                          <span>9:41</span>
+                          <i className="lg-phone-island" />
+                          <span className="lg-phone-icons"><i /><i /><i /></span>
+                        </div>
+                        <Image
+                          src={ph.src}
+                          alt={ph.alt}
+                          width={ph.width}
+                          height={ph.height}
+                          unoptimized
+                          loading={i === 0 ? 'eager' : 'lazy'}
+                          style={{ width: '100%', height: 'auto', display: 'block' }}
+                        />
+                      </div>
+                    </div>
+                    <div className="lg-caption">
+                      <span style={{ ...small, color: 'var(--site-fg-muted)' }}>{String(i + 1).padStart(2, '0')}</span>
+                      <span style={{ ...small, flex: 1, color: 'rgba(255, 255, 255, 0.65)' }}>{ph.caption}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </figure>
+          )}
+          {!row.phones && row.clips?.map((c, i) => (
             <figure
               key={c.src}
               ref={el => { figRefs.current[i] = el }}

@@ -68,6 +68,18 @@ export interface ProblemRow {
   // Optional: one short clip per thinking beat (same order as `thinking`).
   // When present the row uses the pinned clip stage instead of the stills.
   clips?: RowClip[]
+  // Optional: phone screens shown side by side in device frames, all at once
+  // (no scroll-driven stepping). Takes priority over clips and stills.
+  phones?: RowPhone[]
+}
+
+export interface RowPhone {
+  src: string
+  width: number
+  height: number
+  alt: string
+  // PLACEHOLDER: Isabella rewrites these captions.
+  caption: string
 }
 
 export interface RowClip {
@@ -93,11 +105,11 @@ export const PROBLEM_ROWS: ProblemRow[] = [
       { heading: 'Why', text: 'When technicians can finish reporting on site, there’s less reason to keep paper notes for someone to enter later.' },
     ],
     images: [],
-    clips: [
-      { src: `${base}/p1-1-record.mp4`, poster: `${base}/p1-1-record-poster.webp`, width: 2000, height: 1250, caption: 'A technician records a voice note on site.' },
-      { src: `${base}/p1-2-done.mp4`, poster: `${base}/p1-2-done-poster.webp`, width: 2000, height: 1250, caption: 'One tap finishes it.' },
-      { src: `${base}/p1-3-upload.mp4`, poster: `${base}/p1-3-upload-poster.webp`, width: 2000, height: 1250, caption: 'One tap uploads it.' },
-      { src: `${base}/p1-4-listing.mp4`, poster: `${base}/p1-4-listing-poster.webp`, width: 2000, height: 1250, caption: 'It appears in the office listing.' },
+    // Dec 2026: two static screens replace the four scroll-stepped clips
+    // (p1-1…p1-4 .mp4 files are still in public/ if needed).
+    phones: [
+      { src: `${base}/p1-field-start.webp`, width: 996, height: 2158, alt: 'Field Notes app, screen 1 of 8: a new report card asks how to start, with Photo, Record and Type options, above a list of recent reports', caption: 'The technician picks how to start: photo, voice or text.' },
+      { src: `${base}/p1-field-record.webp`, width: 996, height: 2158, alt: 'Field Notes app, screen 2 of 8: recording at 00:18 with a live transcript of the repair and a stop button', caption: 'A voice note captures the repair while it’s fresh.' },
     ],
   },
   {
