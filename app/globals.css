@@ -415,7 +415,7 @@ a:hover {
 .lg-header-email:hover { color: #ffffff; text-decoration-color: #ffffff; }
 
 .lg-hero {
-  padding: 40px var(--page-padding) 32px;
+  padding: 40px var(--page-padding) 128px;
   display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: start;
 }
 /* Titles use the main site's nav-label style: 12px, medium, capitals in parentheses, muted. */
@@ -446,7 +446,7 @@ a:hover {
   .lg-hero-services { grid-column: 10 / 13; }
 }
 @media (max-width: 1024px) {
-  .lg-hero { grid-template-columns: 1fr; padding: 24px var(--page-padding) 28px; }
+  .lg-hero { grid-template-columns: 1fr; padding: 24px var(--page-padding) 72px; }
   .lg-hero-headline, .lg-hero-offer, .lg-hero-proof, .lg-hero-contact, .lg-hero-services { grid-column: 1; grid-row: auto; }
   .lg-hero-headline { font-size: 28px; line-height: 32px; }
   .lg-hero-offer { margin-top: 16px; font-size: 16px; line-height: 24px; }
