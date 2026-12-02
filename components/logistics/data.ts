@@ -156,12 +156,14 @@ export const PROBLEM_ROWS: ProblemRow[] = [
       { heading: 'Why', text: 'Dispatchers can resolve clashes with the full picture in front of them, rather than fixing one booking and creating another conflict.' },
     ],
     images: [],
-    clips: [
-      { src: `${base}/p3-1-collision.mp4`, poster: `${base}/p3-1-collision-poster.webp`, width: 2000, height: 1250, caption: 'Two bookings collide on the calendar.' },
-      { src: `${base}/p3-2-assign.mp4`, poster: `${base}/p3-2-assign-poster.webp`, width: 2000, height: 1250, caption: 'Assign another crane and the conflict clears.' },
-      { src: `${base}/p3-3-move.mp4`, poster: `${base}/p3-3-move-poster.webp`, width: 2000, height: 1250, caption: 'Move a job to another day.' },
-      { src: `${base}/p3-4-views.mp4`, poster: `${base}/p3-4-views-poster.webp`, width: 2000, height: 1250, caption: 'The change shows in every view.' },
-    ],
+    // Dec 2026: one static screen in a browser frame replaces the scroll-
+    // stepped clips (p3-*.mp4 files are still in public/).
+    browser: {
+      src: `${base}/p3-dispatch.webp`, width: 3200, height: 2287,
+      alt: 'Weekly dispatch schedule in the Employee view for May 12–18: two conflict banners offering to assign Crane 14 or Evan Ortiz, crew rows with bookings across the week, and a confirmation that a job moved to Thursday',
+      address: 'North Yard · Schedule',
+      caption: 'The weekly schedule flags each conflict and offers the fix in the same place.',
+    },
   },
   {
     id: 'tracking',
